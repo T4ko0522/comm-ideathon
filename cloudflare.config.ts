@@ -11,6 +11,7 @@ export default defineConfig(({ mode }) => {
       entrypoint,
       exports: { Room: exports.durableObject({ storage: "sqlite" }) },
       env: {
+        LOCAL_RELAY: bindings.text(development ? "1" : "0"),
         OPENAI_API_KEY: bindings.secret(),
         TURN_KEY_ID: development ? undefined : bindings.secret(),
         TURN_KEY_API_TOKEN: development ? undefined : bindings.secret(),

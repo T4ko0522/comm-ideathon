@@ -10,6 +10,7 @@ import {
   Plus,
   X,
 } from "lucide-react";
+import { chatModel } from "@aima/contracts/chat";
 import { join, type View } from "./chat/session.ts";
 import { Button } from "./components/button.tsx";
 import pair from "./pair.svg";
@@ -38,10 +39,15 @@ function Help() {
             ルームをつくり、招待リンクを相手に送ります。リンクを知っている人が参加できます。
           </li>
           <li>
-            ふたりが揃うと、それぞれのAIと話せます。AIは希望・条件・提案・回答を選び、自動で相手のAIに伝えます。
+            相手に伝えたいことをAIに話します。AIが言い換えて、自動で相手に届けます。
           </li>
-          <li>提案への返事や希望の変更も、自分のAIに伝えてください。</li>
+          <li>
+            相手から言葉が届くと、AIがあなたに話しかけます。返事もAIに話してください。
+          </li>
         </ol>
+        <p>
+          AIが意図を取り違えることがあります。相手に知られたくない情報は入力しないでください。
+        </p>
         <p>
           退出や再読み込みで履歴は消えます。推論のため会話をCloudflareとOpenAIに送ります。外部サービスに記録が残る場合があります。
         </p>
@@ -54,14 +60,14 @@ function Home() {
     <main>
       <img src={pair} alt="" />
       <h1>
-        ふたりの「どうする？」を
+        あなたの言葉を、
         <br />
-        AIと一緒に。
+        AIが相手に届けます。
       </h1>
       <p>
-        それぞれのAIに、あなたの希望を話してください。
+        ふたりはそれぞれAIと話します。
         <br />
-        ふたりに合うプランを一緒に見つけます。
+        AIが気持ちをくみ取り、言い換えて伝えます。
       </p>
       <Button
         className="start"
@@ -160,16 +166,16 @@ function Room({ id }: { id: string }) {
   }
   return (
     <section>
-      <h2 className="text-center">あなたのAI</h2>
+      <h2 className="text-center">{chatModel}</h2>
       <small>
         <LockKeyhole size={14} />
-        AIが選んだ条件・提案・回答を自動で共有します
+        AIが言い換えた内容を相手に届けます
       </small>
       <div className="grow overflow-auto" role="log">
         {!view.messages.length && (
           <div className="empty">
             <img src={pair} alt="" />
-            <h2>ふたりで何を決めたいですか？</h2>
+            <h2>相手に何を伝えたいですか？</h2>
           </div>
         )}
         {view.messages.map((m, i) => (

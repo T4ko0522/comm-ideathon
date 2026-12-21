@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { Share } from "./share.ts";
 
 export const IceServer = z.object({
   urls: z.array(z.string().min(1)).min(1),
@@ -7,6 +8,7 @@ export const IceServer = z.object({
 });
 
 export const ClientMessage = z.union([
+  z.strictObject({ type: z.literal("share"), share: Share }),
   z.object({
     type: z.literal("signal"),
     description: z.object({
@@ -27,6 +29,7 @@ export type ClientMessage = z.infer<typeof ClientMessage>;
 
 export const ServerMessage = z.union([
   ClientMessage,
+  z.strictObject({ type: z.literal("local-ready") }),
   z.object({ type: z.literal("waiting") }),
   z.object({ type: z.literal("full") }),
   z.object({ type: z.literal("left") }),

@@ -15,6 +15,7 @@ export function connect(
   let rtc: RTCPeerConnection | undefined;
   let channel: RTCDataChannel | undefined;
   let stopped = false;
+  let localRelay = false;
   let timeout: ReturnType<typeof setTimeout> | undefined;
   let pendingCandidates: RTCIceCandidateInit[] = [];
   let signals = Promise.resolve();
@@ -95,13 +96,22 @@ export function connect(
         if (data?.type === "full") return finish("full");
         if (data?.type === "left") return finish("left");
         if (data?.type === "waiting") return onStatus("waiting");
-        if (data?.type === "ready" && !rtc) {
+        if (data.type === "local-ready" && !rtc && !localRelay) {
+          localRelay = true;
+          onStatus("open");
+          return;
+        }
+        if (data.type === "share") {
+          if (localRelay) onShare(data.share);
+          return;
+        }
+        if (data?.type === "ready" && !rtc && !localRelay) {
           rtc = createPeer(data.iceServers);
           onStatus("connecting");
           timeout = setTimeout(() => finish("closed"), 20000);
           if (data.initiator === true) {
             useChannel(
-              rtc.createDataChannel("shared-conditions", { ordered: true }),
+              rtc.createDataChannel("relayed-messages", { ordered: true }),
             );
             await rtc.setLocalDescription(await rtc.createOffer());
             if (rtc.localDescription)
@@ -146,6 +156,10 @@ export function connect(
   onStatus("connecting");
   return {
     send(share) {
+      if (!stopped && localRelay && socket.readyState === WebSocket.OPEN) {
+        signal({ type: "share", share: Share.parse(share) });
+        return;
+      }
       if (stopped || channel?.readyState !== "open")
         throw new Error("相手との接続が開いていません。");
       channel.send(JSON.stringify(Share.parse(share)));

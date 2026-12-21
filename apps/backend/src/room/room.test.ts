@@ -137,6 +137,46 @@ test("TURN未設定でもWebRTCで接続し、共有情報をサーバーで中�
   const b = sockets.at(-1)!;
   assert.equal(generate.mock.callCount(), 0);
   assert.deepEqual(b.messages(), [{ type: "ready", initiator: false }]);
-  a.message({ type: "share", share: { kind: "condition", text: "近場" } });
+  a.message({
+    type: "share",
+    share: { text: "また会えてうれしかったそうです" },
+  });
+  assert.deepEqual(b.messages(), [{ type: "ready", initiator: false }]);
+});
+
+test("開発用フラグが1のときだけ共有情報をWebSocketで中継する", async (t) => {
+  const generate = t.mock.method(globalThis, "fetch", async () => {
+    throw Error("unexpected");
+  });
+  const room = new Room(undefined, { LOCAL_RELAY: "1" });
+  await join(room);
+  const a = sockets.at(-1)!;
+  await join(room);
+  const b = sockets.at(-1)!;
+  assert.deepEqual(a.messages().at(-1), { type: "local-ready" });
+  assert.deepEqual(b.messages(), [{ type: "local-ready" }]);
+  assert.equal(generate.mock.callCount(), 0);
+  const share = {
+    type: "share",
+    share: { text: "また会えてうれしかったそうです" },
+  };
+  a.message(share);
+  assert.deepEqual(b.messages().at(-1), share);
+  a.message({ ...share, history: ["private"] });
+  a.message({ type: "share", share: { ...share.share, history: ["private"] } });
+  a.message({ type: "signal", description: { type: "offer", sdp: "unused" } });
+  assert.equal(b.messages().length, 2);
+});
+
+test("開発用フラグが1以外なら共有情報の中継を拒否する", async () => {
+  const room = new Room(undefined, { LOCAL_RELAY: "true" });
+  await join(room);
+  const a = sockets.at(-1)!;
+  await join(room);
+  const b = sockets.at(-1)!;
+  a.message({
+    type: "share",
+    share: { text: "また会えてうれしかったそうです" },
+  });
   assert.deepEqual(b.messages(), [{ type: "ready", initiator: false }]);
 });

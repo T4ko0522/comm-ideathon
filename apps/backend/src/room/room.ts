@@ -5,10 +5,13 @@ function send(peer: WebSocket, message: ServerMessage) {
   peer.send(JSON.stringify(message));
 }
 
-// This object holds only active signaling connections, never conversation data.
+// Conversation data is never stored. Local development may relay validated shares.
 export class Room {
-  private env: TurnEnv;
-  constructor(_state?: DurableObjectState, env: TurnEnv = {}) {
+  private env: TurnEnv & { LOCAL_RELAY?: string };
+  constructor(
+    _state?: DurableObjectState,
+    env: TurnEnv & { LOCAL_RELAY?: string } = {},
+  ) {
     this.env = env;
   }
   private peers = new Set<WebSocket>();
@@ -35,6 +38,9 @@ export class Room {
       try {
         const parsed = ClientMessage.safeParse(JSON.parse(event.data));
         if (!parsed.success) return;
+        const local = this.env.LOCAL_RELAY === "1";
+        if ((parsed.data.type === "share") !== local) return;
+        if (local && this.peers.size !== 2) return;
         for (const peer of this.peers)
           if (peer !== server) send(peer, parsed.data);
       } catch {
@@ -57,7 +63,9 @@ export class Room {
     server.addEventListener("close", leave);
     server.addEventListener("error", leave);
     if (this.peers.size === 1) send(server, { type: "waiting" });
-    else {
+    else if (this.env.LOCAL_RELAY === "1") {
+      for (const peer of this.peers) send(peer, { type: "local-ready" });
+    } else {
       let iceServers;
       try {
         iceServers = await getIceServers(this.env);

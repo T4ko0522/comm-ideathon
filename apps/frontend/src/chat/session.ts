@@ -47,12 +47,11 @@ export function join(id: string, update: (view: View) => void) {
           history: history.slice(-100),
           sent: sent.slice(-100),
           received: received.slice(-100),
-          trigger: typeof event === "string" ? "user" : event.kind,
+          trigger: typeof event === "string" ? "user" : "received",
         };
         const result = await requestChat(input, controller.signal);
         if (!result.ok) {
-          error =
-            "AIの接続設定が必要です。Gateway IDとAPIキーを確認してください。";
+          error = result.message;
           return;
         }
         const output = result.output;
