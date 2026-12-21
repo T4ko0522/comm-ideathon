@@ -30,6 +30,12 @@ export const Output = z.strictObject({
 });
 export type Output = z.infer<typeof Output>;
 
+export class VerbatimShareError extends Error {
+  constructor() {
+    super("個別の会話と同じ本文は送れません。");
+  }
+}
+
 export function guard(input: Input, output: unknown): Output {
   const valid = Output.parse(output);
   if (input.trigger === "received") return { reply: valid.reply, share: null };
@@ -37,7 +43,7 @@ export function guard(input: Input, output: unknown): Output {
     valid.share &&
     input.history.some((message) => message.text.trim() === valid.share?.text)
   ) {
-    throw new Error("個別の会話と同じ本文は送れません。");
+    throw new VerbatimShareError();
   }
   return valid;
 }
