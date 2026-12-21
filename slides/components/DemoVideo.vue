@@ -62,14 +62,14 @@ function closeDemo() {
 .demo-play,
 .demo-close {
   border: 0;
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 0.55em 0.95em;
   font-weight: 700;
   cursor: pointer;
 }
 .demo-play {
   margin-top: 14px;
-  background: #7330d6;
+  background: var(--accent);
   color: white;
   font-size: 16px;
 }
@@ -82,10 +82,10 @@ function closeDemo() {
   max-height: 94vh;
   padding: 12px;
   border-radius: 16px;
-  background: #29253e;
+  background: #202626;
 }
 .demo-player::backdrop {
-  background: #171424e8;
+  background: #101414e8;
 }
 .demo-player video {
   display: block;
@@ -96,7 +96,7 @@ function closeDemo() {
   display: block;
   margin: 0 0 8px auto;
   background: white;
-  color: #36334f;
+  color: #202626;
 }
 @media print {
   .demo-play,

@@ -14,7 +14,7 @@ class: opening
 
 <div>
   <h1>aima</h1>
-  <p>友だちと話しながら、<br>AIにこっそり相談できる<br>二人用チャット</p>
+  <p>二人の希望を聞いて、<br>AIが週末のプランを提案</p>
 </div>
 <img src="/pair.svg" alt="寄り添うピンクと紫の吹き出し" />
 
@@ -30,12 +30,12 @@ class: opening
 -->
 
 ---
-class: picture
+class: wishes-intro
 ---
 
 <div>
   <h2>「どこでもいいよ」</h2>
-  <p>そう答えた二人にも、<br>本当は希望があります。</p>
+  <p>そう答えた二人にも、本当は希望があります。</p>
   <dl>
     <dt>Aさん</dt>
     <dd>今月は金欠だけど、<br>会いたいな。</dd>
@@ -43,157 +43,144 @@ class: picture
     <dd>最近ちょっと疲れてて、<br>遠出はきついな。</dd>
   </dl>
 </div>
-<img src="/friends.jpg" alt="それぞれスマホを手に、返事を考える二人" />
 
 <!--
 **0:20〜0:55**
 
 - 週末に会う約束をした二人を想像してください。Aさんは予算が気になります。でも、今月のお財布事情まで話すのはちょっと恥ずかしい。Bさんも遠出は避けたいけれど、せっかく誘ってくれた相手に気を遣っています。
-- 二人とも「どこでもいいよ」と答えたら、行き先を決めるのは難しくなります。まずはAさんの画面を見てみましょう。
+- 二人とも「どこでもいいよ」と答えたら、行き先を決めるのは難しくなります。二人がそれぞれのAIに相談するところから見てみましょう。
 
 
 **出典**
 
-- 元資料 ideathon-5min.pdf 1〜2ページ（イラストと利用場面）
+- 元資料 ideathon-5min.pdf 1〜2ページ（利用場面）
 -->
 
 ---
-class: demo
+class: planning
 ---
 
-<img src="/consult.png" alt="Aさんの画面例。相談とAIの返答には鍵の印が付く" />
-<div>
-  <h2>まずはAIに相談</h2>
-  <p>招待リンクで同じルームに入ります。<br>相談するときは、文の先頭に<br><strong>@AI</strong> を付けます。</p>
-  <p class="example">「@AI 今月は金欠。<br>　どう誘おう？」</p>
-  <p>相談とAIの返答は、<br>相手には届きません。</p>
-  <small>デモではAIの応答を固定しています。</small>
-  <RenderWhen context="main"><DemoVideo /></RenderWhen>
-</div>
+<div class="scenario">週末の予定を決めるデモ　1 / 3　｜　架空の予定を使用</div>
 
-<!--
-**0:55〜2:00（動画50秒を含む）**
+# AIが二人のカレンダーから空き時間を探す
 
-- 片方がルームをつくり、招待リンクをもう一人に送ります。Aさんはチャットを開いたまま、先頭にアットマークとAIを入力します。入力欄の宛先が「AIに相談」に変わります。
-- 1:10を目安に「デモ動画を再生」をクリックします。動画は50秒で、再生が終わるとこのページに戻ります。
-- 動画の代わりに画面で説明する場合は、鍵の付いた相談と返答を指します。この時点でBさんの画面には何も届いていません。続く2枚で、予算の通常送信からカフェの提案までを見せます。
-
-
-**出典**
-
-- apps/frontend/src/main.tsx、apps/frontend/src/chat/session.ts
-- 3〜5ページは実際のUIを使い、AIの応答をデモ用に固定した会話例。
--->
-
----
-class: compare
----
-
-# 通常送信すると、相手にはどう届く？
-
-<div class="messages">
+<div class="wishes">
   <div>
-    <h3>Aさんの画面</h3>
-    <img src="/original.png" alt="会いたい！ 2,000円以内でもいい？" />
-    <p>自分が書いた原文が残ります。</p>
+    <h3>Aさん</h3>
+    <p>「500円以内で遊びたいな」</p>
+    <div>10:00〜13:00　アルバイト</div>
+    <strong>移動を含めて、14時から会えるよ。</strong>
   </div>
   <div>
-    <h3>Bさんの画面</h3>
-    <img src="/relay.png" alt="会いたいな！ 予算は2,000円以内でどう？" />
-    <p>AIが言い換えた文だけが届きます。</p>
+    <h3>Bさん</h3>
+    <p>「近場でのんびりしたいな」</p>
+    <div>16:00〜17:00　駅前の美容院</div>
+    <strong>駅の近くなら、15時半まで会えるよ。</strong>
   </div>
 </div>
-<p class="takeaway">Aさんは「金欠」という事情を相談にだけ書き、<br>相手へのメッセージには予算を入れました。</p>
-<small>デモではAIの応答を固定しています。</small>
 
 <!--
-**2:00〜2:40**
+**0:55〜1:30**
 
-- AさんはAIの助言を読んで、今度は先頭に @AI を付けずに、自分でメッセージを書きます。左がAさんの原文、右がBさんに届く言い換えの例です。二つを読み比べてみてください。
-- ここで大切なのは、金欠という言葉をどこに書いたかです。AIが秘密を見分けて消したわけではありません。何を相手に話すかは、Aさん自身が通常のメッセージを書くときに選んでいます。
-
-
-**出典**
-
-- apps/frontend/src/chat/session.ts の send、apps/backend/src/chat/prompt.ts の relay
+- 架空のカレンダーを使って、週末の予定が決まるまでを見てみましょう。AさんとBさんは、自分のAIにだけ本音を話します。
+- AIはそれぞれのカレンダーを見ます。Aさんは移動時間を入れて14時から。Bさんは美容院に間に合うように15時半まで。二人が何度も空き時間を聞き合う必要はありません。
 -->
 
 ---
-class: demo
+class: planning negotiation
 ---
 
-<img src="/chat.png" alt="Bさんの画面例。予算の話から近所のカフェを提案し、土曜日の都合を聞かれる" />
-<div>
-  <h2>近所のカフェはどう？</h2>
-  <p>Aさんの予算を聞いたBさんは、自分も行きやすいお店を提案します。</p>
-  <p class="example">「じゃあ、近所のカフェで<br>　お茶しない？」</p>
-  <p>今度はAさんが、<br>土曜日の都合を聞きます。</p>
-  <small>デモではAIの応答を固定しています。</small>
+<div class="scenario">週末の予定を決めるデモ　2 / 3</div>
+
+# AI同士で待ち合わせの時間と場所を決める
+
+<div class="exchange">
+  <div><b>AさんのAI</b><span>土曜の14時から空いてるよ。一人500円以内でどう？</span></div>
+  <div><b>BさんのAI</b><span>駅の近くなら15時半まで会えるよ。駅前公園はどうかな？</span></div>
+  <div><b>AさんのAI</b><span>予報は晴れで22℃。公園を散歩するのにちょうどいいね。</span></div>
+  <div><b>BさんのAI</b><span>公園の入口に、コーヒーを一杯450円で買えるお店があるよ。</span></div>
+  <div><b>AさんのAI</b><span>じゃあ、14時に公園で集合。コーヒー片手に散歩で提案しよう！</span></div>
 </div>
 
 <!--
-**2:40〜3:20**
+**1:30〜2:00**
 
-- 今度はBさんの画面です。Bさんが知っているのは、会いたいという気持ちと二千円という予算です。自分も遠くまで出かけずに済む、近所のカフェを思いつきました。
-- 紫の吹き出しがBさん本人の提案です。Bさんも返事に迷ったら、同じようにAIに相談できます。どこに行くか、いつ会うかは、二人がやり取りしながら決めます。
+- この間、二人は返信しなくて大丈夫です。AI同士が、空き時間、予算、移動範囲をすり合わせます。金欠や疲れといった事情、予定の名前は相手に渡しません。
+- 天気や近くのお店まで調べると、二人が無理なく会えるプランが一つにまとまります。天気や価格も説明用の架空の例です。
+-->
 
+---
+class: planning result
+---
 
-**出典**
+<div class="scenario">週末の予定を決めるデモ　3 / 3</div>
 
-- apps/frontend/src/main.tsx、apps/frontend/src/chat/session.ts、元資料4ページのカフェの例
+# 二人が「これで決定」を押せば、約束成立
+
+<WeekendPlan />
+
+<!--
+**2:00〜2:30**
+
+- 二人の画面に同じ提案が届きます。土曜の14時から90分間、駅前公園をコーヒー片手にお散歩。これなら予算にも収まり、次の予定にも間に合います。
+- 「別のプランを探す」で別案を表示できます。「これで決定」を押すと、相手の賛成を待って予定が決まる様子を再現します。実際の予約やカレンダーへの登録は行いません。
 -->
 
 ---
 class: mechanism
 ---
 
-# AIへの相談と通常送信はどう分かれる？
+# AIにだけ相談して、返信を選べる
 
 <table>
-  <thead><tr><th></th><th>@AI で相談</th><th>通常送信</th></tr></thead>
+  <thead><tr><th></th><th>AIに相談</th><th>返信案を選んで送信</th><th>通常送信</th></tr></thead>
   <tbody>
-    <tr><th>AIの役割</th><td>本人の相談に答える</td><td>本人の言葉を言い換える</td></tr>
-    <tr><th>AIが参照する履歴</th><td>二人の会話と自分の相談</td><td>二人の会話のみ</td></tr>
-    <tr><th>相手に届く内容</th><td>何も届かない</td><td>言い換えた文</td></tr>
+    <tr><th>操作</th><td>先頭に @AI</td><td>候補を選び、文を確認</td><td>自分で入力</td></tr>
+    <tr><th>相手に届く内容</th><td>何も届かない</td><td>確認して送った文</td><td>AIが言い換えた文</td></tr>
   </tbody>
 </table>
-<p>通常送信のとき、アプリは相談とAIの返答を履歴から外します。</p>
+<p>「今月は金欠」とAIに相談して、相手には<br>「一人500円以内で遊べるところにしよう！」と送れます。</p>
+<RenderWhen context="main"><DemoVideo /></RenderWhen>
 
 <!--
-**3:20〜4:10**
+**2:30〜3:35（動画50秒を含む）**
 
-- 違いは二段目の履歴にあります。相談するときは直前の会話も使えるので、相手のメッセージを見ながら返事を考えられます。一方、普通に送るときはブラウザー側で相談とAIの返答を除きます。どちらも使う履歴は直近最大100件です。
-- AIの処理はCloudflare WorkersからAI Gatewayを経由してOpenAIに依頼します。通常送信では、返ってきた共有文を送信側のブラウザーから相手に送ります。本番ではこのやり取りにWebRTCを使います。
-
+- 先ほどのデモでは、予定や天気、お店の情報を使った自動調整を再現しました。続いて、実際のチャットで、事情はAIにだけ話して、希望を相手に伝える方法を紹介します。
+- 2:45を目安にデモ動画を再生します。動画では、別の例として、@AI で予算を相談し、通常送信で希望を伝える様子を紹介します。デモ用にAIの応答を固定しています。
 
 **出典**
 
-- apps/frontend/src/chat/session.ts、apps/frontend/src/rtc/connect.ts
-- apps/backend/src/chat/inference.ts、packages/contracts/src/chat.ts
+- apps/frontend/src/main.tsx、apps/frontend/src/chat/session.ts、packages/contracts/src/chat.ts
 -->
 
 ---
-class: picture closing
+class: stack
 ---
 
-<div>
-  <h2>希望を伝えやすく<br>なるだろうか？</h2>
-  <p>友だち同士で予定を立ててもらい、<br>普段のチャットとaimaでの<br>話しやすさを比べます。</p>
-  <p>予算や場所の希望を言えたか。<br>伏せたい事情まで伝わったか。</p>
-  <p>二人とも無理なく行ける場所を<br>決められたかも聞きます。</p>
-</div>
-<img src="/cafe.jpg" alt="近所のカフェで話す二人" />
+# aimaの技術スタック
+
+```mermaid
+%%{init: {"theme":"base","htmlLabels":false,"themeVariables":{"fontSize":"20px","fontFamily":"Noto Sans JP Variable, sans-serif","lineColor":"#586161","edgeLabelBackground":"#ffffff","primaryTextColor":"#202626"},"flowchart":{"wrappingWidth":280,"curve":"linear","nodeSpacing":92,"rankSpacing":64,"padding":16}}}%%
+flowchart LR
+  A["自分の画面<br/>React"] <-->|メッセージ<br/>WebRTC| B["相手の画面<br/>React"]
+  A <-->|接続 WSS<br/>AI相談 HTTPS| W["Cloudflare Workers<br/>Hono・Zod"]
+  W <-->|接続管理| D["Durable Objects"]
+  W <-->|AI相談| G["AI Gateway<br/>↓<br/>OpenAI API"]
+  classDef default fill:#f3f5f5,stroke:#586161,color:#202626,stroke-width:1.5px
+  classDef client fill:#e7f4f0,stroke:#11685f,color:#11685f,stroke-width:1.5px
+  class A,B client
+```
 
 <!--
-**4:10〜4:50（予備10秒）**
+**3:35〜4:05**
 
-- 次に確かめたいのは、AIに相談できることで、自分の希望を伝えやすくなるかどうかです。普段のチャットとaimaの両方で、友だちと予定を立ててもらう実験を考えています。
-- 終わったら、二人に別々に感想を聞きます。たとえ予定が決まっても、どちらかが無理をしていたら、そこを改善したいからです。「どこでもいいよ」と答えていた二人が、今度は自分の希望を言えるか。そこを確かめます。
-
+- 二人の画面はReactで作っています。相手に送る本文は、上の矢印のようにWebRTCでブラウザー間を行き来します。直接つながらないときはTURNが中継します。
+- 接続の準備はWSS、AIへの相談はHTTPSでCloudflare Workersが受け付けます。Honoでリクエストを振り分け、Zodでデータを検証します。ルームごとの接続はDurable Objectsが管理し、相談や返信案の生成にはAI Gateway経由でOpenAI APIを使います。
 
 **出典**
 
-- 元資料 ideathon-5min.pdf 7ページ（検証案とイラスト）
+- apps/frontend/src/rtc/connect.ts、apps/backend/src/worker.ts、apps/backend/src/room/room.ts
+- apps/backend/src/chat/inference.ts、packages/contracts/src/chat.ts、vite.config.ts、cloudflare.config.ts
 -->
 
 ---
@@ -209,7 +196,7 @@ class: caution
 <small>AIの処理のため、会話はCloudflareとOpenAIに送られます。<br>外部サービスに記録が残る場合があります。</small>
 
 <!--
-**質疑応答用（本編終了後）**
+**4:05〜4:30**
 
 - 先ほどとの違いに注目してください。今回は金欠という事情まで、普通のメッセージに書いています。言い換えは元の意図を保つように設計しているので、この事情も伝わり得ます。AIが意図を取り違える可能性もあります。
 - 相手に話したくない事情は相談の中だけにとどめます。また、相談の内容もAIの処理に使います。退出や再読み込みでブラウザーの会話履歴は消えますが、外部サービスに記録が残る場合があります。
@@ -218,4 +205,26 @@ class: caution
 **出典**
 
 - apps/frontend/src/main.tsx の使い方、apps/frontend/src/chat/session.ts、apps/backend/src/chat/prompt.ts
+-->
+
+---
+class: picture closing
+---
+
+<div>
+  <h2>「どこでもいいよ」から<br>「公園に行こう！」へ</h2>
+  <p>一人500円以内で、駅の近く。<br>二人の希望が重なったのは、<br>駅前公園でのお散歩。</p>
+  <p>土曜の14時に待ち合わせ。<br>15時半には、またね。</p>
+  <p>事情はAIにだけ話して、<br>二人に合う約束ができます。</p>
+</div>
+<img src="/cafe.jpg" alt="近所のカフェで話す二人" />
+
+<!--
+**4:30〜4:50（予備10秒）**
+
+- 最初は「どこでもいいよ」と言っていた二人。予算と場所の希望を伝えたら、土曜の午後に駅前公園を散歩する約束ができました。金欠や疲れのことまで説明しなくても、二人とも無理なく楽しめます。
+
+**出典**
+
+- 元資料 ideathon-5min.pdf 7ページ（イラスト）
 -->

@@ -5,7 +5,11 @@ import {
   type ChatError,
   type Input,
 } from "@aima/contracts/chat";
-import { instructions, paraphraseInstructions } from "./prompt.ts";
+import {
+  instructions,
+  paraphraseInstructions,
+  suggestionInstructions,
+} from "./prompt.ts";
 
 export type InferenceEnv = {
   AI?: Ai;
@@ -27,6 +31,10 @@ export async function infer(
   AI_GATEWAY_ID: string,
 ) {
   const signal = AbortSignal.timeout(30000);
+  const prompt =
+    input.mode === "suggest"
+      ? instructions.suggest + "\n\n" + suggestionInstructions[input.kind]
+      : instructions[input.mode];
   for (let attempt = 0; attempt < 2; attempt++) {
     signal.throwIfAborted();
     const result = await AI.gateway(AI_GATEWAY_ID).run(
@@ -47,8 +55,8 @@ export async function infer(
               role: "system",
               content:
                 attempt === 0
-                  ? instructions
-                  : instructions + "\n\n" + paraphraseInstructions,
+                  ? prompt
+                  : prompt + "\n\n" + paraphraseInstructions,
             },
             { role: "user", content: JSON.stringify(input) },
           ],
