@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" fill="none">
+<defs>
+ <radialGradient id="pink" cx=".35" cy=".2" r=".8"><stop stop-color="#ffdddf"/><stop offset=".75" stop-color="#ffa9be"/><stop offset="1" stop-color="#ff8fac"/></radialGradient>
+ <radialGradient id="purple" cx=".4" cy=".25" r=".8"><stop stop-color="#e3dfff"/><stop offset=".75" stop-color="#bcb0fa"/><stop offset="1" stop-color="#aa98f1"/></radialGradient>
+ <path id="star" d="M0-17Q2-2 14 0Q2 2 0 17Q-2 2-14 0Q-2-2 0-17" fill="#ffc442"/>
+ <filter id="texture"><feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+ <g id="bodies">
+ <path fill="url(#pink)" d="M82 153C43 100 92 46 151 49C210 48 249 101 228 145C212 180 160 193 118 179Q103 191 79 192Q71 192 76 184Q86 169 82 153Z"/>
+ <path fill="url(#purple)" d="M395 161Q392 176 404 191Q408 198 400 198Q377 198 359 186C308 199 249 180 247 132C245 94 275 62 322 61C383 59 428 112 395 161Z"/>
+ </g>
+</defs>
+<ellipse cx="150" cy="210" rx="65" ry="5" fill="#ffe1e9"/><ellipse cx="330" cy="214" rx="63" ry="5" fill="#eae4fb"/>
+<use href="#bodies"/><use href="#bodies" filter="url(#texture)" opacity=".18" style="mix-blend-mode:multiply"/>
+<g fill="#432b45">
+<ellipse cx="148" cy="113" rx="5" ry="8"/><ellipse cx="198" cy="109" rx="5" ry="8"/>
+<ellipse cx="279" cy="120" rx="5" ry="8"/><ellipse cx="328" cy="124" rx="5" ry="8"/>
+</g>
+<g stroke="#432b45" stroke-width="4" stroke-linecap="round">
+<path d="M164 119Q173 133 183 117M294 129Q303 143 313 131"/></g>
+<g fill="#ff738e" opacity=".65"><ellipse cx="132" cy="130" rx="12" ry="7"/><ellipse cx="211" cy="124" rx="11" ry="7"/><ellipse cx="268" cy="136" rx="10" ry="6"/><ellipse cx="343" cy="141" rx="12" ry="7"/></g>
+<path fill="#fa5888" d="M239 62C227 53 207 41 217 29Q227 19 239 33Q251 16 262 29C272 42 249 56 239 62"/>
+<use href="#star" transform="translate(56 75)"/><use href="#star" transform="translate(405 47) scale(.8)"/><use href="#star" transform="translate(437 148) scale(.6)"/>
+<g stroke-linecap="round" stroke-width="5"><path stroke="#ff9bb6" d="m90 41-8-10m23 4-2-13"/><path stroke="#b5a4f4" d="m365 45 6-12m7 20 12-6"/></g>
+<circle fill="#b5a4f4" cx="39" cy="149" r="5"/><circle fill="#ff9bb6" cx="431" cy="93" r="5"/><circle fill="#ffcf61" cx="196" cy="20" r="4"/>
+</svg>

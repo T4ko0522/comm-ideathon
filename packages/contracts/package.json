@@ -1,0 +1,16 @@
+{
+  "name": "@aima/contracts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc -p tsconfig.json && tsc -p tsconfig.test.json"
+  },
+  "exports": {
+    "./chat": "./src/chat.ts",
+    "./share": "./src/share.ts",
+    "./signaling": "./src/signaling.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

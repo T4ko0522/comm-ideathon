@@ -1,0 +1,16 @@
+{
+  "name": "@aima/backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc -p tsconfig.json && tsc -p tsconfig.test.json"
+  },
+  "dependencies": {
+    "hono": "^5.0.3",
+    "zod": "^4.6.7",
+    "@aima/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1"
+  }
+}

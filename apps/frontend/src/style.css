@@ -1,0 +1,191 @@
+@import "tailwindcss";
+:root {
+  font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+  color: #392b42;
+  background: #fffbfc;
+}
+button,
+a {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+header,
+.brand,
+small,
+form {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  padding: 0 5vw;
+  height: 84px;
+}
+.brand {
+  font:
+    900 34px/1 Arial,
+    sans-serif;
+  letter-spacing: -2px;
+  gap: 12px;
+}
+i {
+  position: relative;
+  width: 40px;
+  height: 32px;
+}
+i:before,
+i:after {
+  content: "";
+  position: absolute;
+  inset: 1px 13px 7px 0;
+  background: #f95d91;
+  border-radius: 60% 60% 60% 12%;
+  transform: rotate(-9deg);
+}
+i:after {
+  inset: 8px 0 0 14px;
+  background: #ac92f5;
+  border-radius: 60% 60% 12%;
+  transform: rotate(9deg);
+  mix-blend-mode: multiply;
+}
+main,
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+main {
+  min-height: calc(100svh - 84px);
+  padding: 28px 16px 11vh;
+}
+img {
+  width: min(430px, 90vw);
+  margin-bottom: 28px;
+}
+h1,
+h2 {
+  font-weight: 800;
+  letter-spacing: 0.035em;
+}
+h1 {
+  font-size: clamp(26px, 4vw, 44px);
+  line-height: 1.45;
+}
+h2 {
+  font-size: clamp(19px, 3vw, 25px);
+}
+p {
+  font-size: clamp(13px, 1.6vw, 16px);
+  line-height: 1.95;
+  margin: 18px 0 0;
+  color: #75687c;
+}
+main button {
+  margin-top: 30px;
+  min-width: min(300px, 90vw);
+  box-shadow: 0 6px 18px #dc376c23;
+}
+small {
+  gap: 6px;
+  justify-content: center;
+  color: #786a7b;
+  margin: 17px 0;
+  font-size: 12px;
+}
+input,
+form,
+dialog,
+.assistant {
+  background: white;
+  border: 1px solid #eadfe8;
+  border-radius: 22px;
+  padding: 16px;
+}
+input {
+  width: min(420px, 90vw);
+  margin-top: 24px;
+  color: #716479;
+}
+dialog {
+  margin: auto;
+  color: inherit;
+  padding: 36px;
+  max-width: min(465px, 92vw);
+  line-height: 1.8;
+}
+dialog::backdrop {
+  background: #27183560;
+}
+section {
+  height: calc(100dvh - 84px);
+  width: min(720px, 100%);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px 28px;
+}
+.empty {
+  height: 100%;
+}
+.empty img {
+  width: min(256px, 65vw);
+}
+.user,
+.assistant {
+  max-width: 85%;
+  width: fit-content;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 14px 0;
+  line-height: 1.8;
+}
+.user {
+  margin-left: auto;
+  border-radius: 20px 20px 4px 20px;
+  background: #fce2ed;
+  padding: 14px 18px;
+}
+form {
+  gap: 10px;
+  margin-top: 14px;
+  box-shadow: 0 5px 22px #391a3809;
+}
+form:focus-within {
+  border-color: #dc376c;
+}
+textarea {
+  flex: 1;
+  resize: none;
+  outline: none;
+  min-width: 0;
+}
+form button {
+  height: 42px;
+  width: 42px;
+  padding: 0;
+}
+@media (max-width: 540px) {
+  header {
+    height: 68px;
+  }
+  header button,
+  header a[data-slot] {
+    padding: 8px;
+  }
+  main {
+    min-height: calc(100svh - 68px);
+    padding-bottom: 9vh;
+  }
+  .brand {
+    font-size: 28px;
+    gap: 7px;
+  }
+  section {
+    height: calc(100dvh - 68px);
+  }
+}
